@@ -1,0 +1,19 @@
+server:
+  port: 8082
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+    sentinel:
+      enabled: true # 开启feign对sentinel的支持实现线程隔离
+hm:
+  swagger:
+    title: 购物车服务接口文档
+    package: com.cy.cart.controller
+  db:
+    database: hm-cart
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8090
+      http-method-specify: true # 开启请求方式前缀

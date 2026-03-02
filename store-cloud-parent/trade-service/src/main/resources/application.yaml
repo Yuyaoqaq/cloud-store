@@ -1,0 +1,26 @@
+server:
+  port: 8085
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+  sentinel:
+    enabled: true # 开启Feign对Sentinel的整合
+hm:
+  swagger:
+    title: 交易服务接口文档
+    package: com.cy.trade.controller
+  db:
+    database: hm-trade
+# RocketMQ 配置
+rocketmq:
+  # NameServer 地址（必填）
+  name-server: 127.0.0.1:9876
+  consumer:
+    # 消费模式：CLUSTERING（集群模式，默认）/ BROADCASTING（广播模式）
+    message-model: CLUSTERING
+    # 消费方式：CONCURRENTLY（并发消费，默认）/ ORDERLY（顺序消费）
+    consumeMode: CONCURRENTLY
+mq:
+  consumer:
+    consumer-group: pay-order-consumer
+    topic: pay_order_topic

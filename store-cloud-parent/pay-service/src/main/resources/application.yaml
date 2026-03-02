@@ -1,0 +1,21 @@
+server:
+  port: 8086
+hm:
+  swagger:
+    title: 购物车服务接口文档
+    package: com.cy.pay.controller
+  db:
+    database: hm-pay
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+  sentinel:
+    enabled: true #  开启Feign对Sentinel的整合
+# RocketMQ 配置
+rocketmq:
+  # NameServer 地址
+  name-server: 127.0.0.1:9876
+  # 生产者配置
+  producer:
+    # 生产者组名
+    group: pay-producer
