@@ -26,16 +26,16 @@
 ## 📦 项目模块结构
 
 ```
-social-platform/
-├── gateway/              # 网关服务（动态路由 → Nacos）
-├── common/               # 通用模块（拦截器、异常处理、BeanUtils）
-├── auth/                 # 认证服务（JWT、Security）
-├── user/                 # 用户服务
-├── content/              # 内容服务（图文发布/浏览）
-├── feed/                 # 信息流服务
-├── social/               # 社交互动（点赞/关注/评论）
-├── search/               # 搜索服务（ES集成）
-└── infrastructure/       # 基础设施配置（Seata、RocketMQ、Nacos）
+store-cloud/
+├── store-cloud-parent/              # 父模块（统一依赖管理）
+        ├── api/               # 通信client模块（各带降级处理、拦截器）
+        ├── cart-service/                 # 购物车模块（查询添加删除）
+        ├── common/                 # 工具模块(拦截器、全局异常处理器、异常类、配置类、工具类)
+        ├── gateway/              # 网关模块（全局过滤器）
+        ├── item-service/                 # 商品模块（扣减库存）
+        ├── pay-service/               # 支付模块（余额支付）
+        ├── trade-service/               # 订单模块（生成订单）
+        └── user-service/       # 用户模块（登陆、扣钱）
 ```
 
 ## 🏗️ 核心架构设计
@@ -57,6 +57,7 @@ social-platform/
 - **核心场景**：支付成功后异步修改订单状态
 - **可靠性设计**：
   - 事务消息 + 本地事务监听器，实现支付与状态更新的最终一致性
+  - 延迟消息：30分钟未支付订单自动完成
   - 消息幂等性处理：消费前先判断状态是否可消费
   - 重试机制：消费失败（异常/次数<3次）进入重试队列
   - 死信队列：超过`maxReconsumeTimes=3`次进入DLQ，方便于人工介入处理
