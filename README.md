@@ -2,20 +2,6 @@
 
 >基于 Spring Cloud Alibaba 构建的企业级微服务电商实战项目，针对高并发场景下的 生单、扣款、流量管控、mq消息可靠 等核心问题，提供了一套完整的微服务治理与业务落地方案。
 
-## 项目模块结构
-
-```
-store-cloud/
-├── store-cloud-parent/              # 父模块
-        ├── api/               # 通信模块（熔断降级）
-        ├── cart-service/                 # 购物车模块
-        ├── common/                 # 工具模块
-        ├── gateway/              # 网关模块（限流过滤）
-        ├── item-service/                 # 商品模块
-        ├── pay-service/               # 支付模块
-        ├── trade-service/               # 订单模块
-        └── user-service/       # 用户模块
-```
 ## 全链路调用设计
 
 1. **网关过滤器**：
